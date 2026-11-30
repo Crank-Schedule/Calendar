@@ -2,6 +2,13 @@
   "version": 1,
   "presets": [
     {
+      "title": "던 오브 워 4",
+      "color": "#00FFFF",
+      "icon": "adventure",
+      "time": "",
+      "usedAt": 1796005799276
+    },
+    {
       "title": "지난대회 다시 같이 보기",
       "color": "#9900FF",
       "icon": "sc2",
@@ -63,14 +70,7 @@
       "icon": "adventure",
       "time": "",
       "usedAt": 1795330184007
-    },
-    {
-      "title": "SC4ALL: 미국 오프 (성주/희범)",
-      "color": "#9900FF",
-      "icon": "sc2",
-      "time": "",
-      "usedAt": 1795329097074
     }
   ],
-  "updatedAt": "2026-11-30T02:29:53.220Z"
+  "updatedAt": "2026-11-30T02:30:01.706Z"
 }
