@@ -2,6 +2,13 @@
   "version": 1,
   "presets": [
     {
+      "title": "마리오 카트 월드",
+      "color": "#FF0000",
+      "icon": "mk",
+      "time": "",
+      "usedAt": 1796625586680
+    },
+    {
       "title": "던 오브 워 4",
       "color": "#00FFFF",
       "icon": "adventure",
@@ -63,14 +70,7 @@
       "icon": "sc2",
       "time": "",
       "usedAt": 1795416710685
-    },
-    {
-      "title": "졸라 무지개다리 건넌 날",
-      "color": "#00FFFF",
-      "icon": "adventure",
-      "time": "",
-      "usedAt": 1795330184007
     }
   ],
-  "updatedAt": "2026-12-07T06:39:35.974Z"
+  "updatedAt": "2026-12-07T06:39:48.380Z"
 }
