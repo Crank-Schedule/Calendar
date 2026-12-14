@@ -2,6 +2,13 @@
   "version": 1,
   "presets": [
     {
+      "title": "스타 II",
+      "color": "#9900FF",
+      "icon": "sc2",
+      "time": "공허의 유산 마인드 호크",
+      "usedAt": 1797264485042
+    },
+    {
       "title": "워크 3 맵 컨테스트 결선맵 알아보기",
       "color": "#4EA5FF",
       "icon": "war3",
@@ -63,14 +70,7 @@
       "icon": "adventure",
       "time": "",
       "usedAt": 1795512560716
-    },
-    {
-      "title": "멀피 보내고 첫 노가리 방송",
-      "color": "#FF66B2",
-      "icon": "chat",
-      "time": "",
-      "usedAt": 1795416724907
     }
   ],
-  "updatedAt": "2026-12-14T16:06:50.720Z"
+  "updatedAt": "2026-12-14T16:08:03.886Z"
 }
