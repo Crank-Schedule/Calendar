@@ -2,6 +2,13 @@
   "version": 1,
   "presets": [
     {
+      "title": "홍콩 여행 9일 -15일",
+      "color": "#00FFFF",
+      "icon": "adventure",
+      "time": "",
+      "usedAt": 1797264613663
+    },
+    {
       "title": "홍콩 9일 -15일",
       "color": "#00FFFF",
       "icon": "adventure",
@@ -63,14 +70,7 @@
       "icon": "sc2",
       "time": "",
       "usedAt": 1796005790606
-    },
-    {
-      "title": "워크 2 리메이크 캠페인",
-      "color": "#4EA5FF",
-      "icon": "war3",
-      "time": "",
-      "usedAt": 1796005769639
     }
   ],
-  "updatedAt": "2026-12-14T16:10:05.382Z"
+  "updatedAt": "2026-12-14T16:10:12.582Z"
 }
