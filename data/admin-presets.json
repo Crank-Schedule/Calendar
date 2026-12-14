@@ -2,6 +2,13 @@
   "version": 1,
   "presets": [
     {
+      "title": "홍콩 9일 -15일",
+      "color": "#00FFFF",
+      "icon": "adventure",
+      "time": "",
+      "usedAt": 1797264606519
+    },
+    {
       "title": "공허의 유산 마인드 호크",
       "color": "#9900FF",
       "icon": "sc2",
@@ -63,14 +70,7 @@
       "icon": "war3",
       "time": "",
       "usedAt": 1796005769639
-    },
-    {
-      "title": "커캠 여러개 미션 초반부만 맛보기",
-      "color": "#9900FF",
-      "icon": "sc2",
-      "time": "",
-      "usedAt": 1795851718905
     }
   ],
-  "updatedAt": "2026-12-14T16:08:34.580Z"
+  "updatedAt": "2026-12-14T16:10:05.382Z"
 }
