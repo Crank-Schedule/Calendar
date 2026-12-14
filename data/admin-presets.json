@@ -2,6 +2,13 @@
   "version": 1,
   "presets": [
     {
+      "title": "유로트럭",
+      "color": "#F4A261",
+      "icon": "truck",
+      "time": "",
+      "usedAt": 1797265171410
+    },
+    {
       "title": "홍콩 여행 9일 -15일",
       "color": "#00FFFF",
       "icon": "adventure",
@@ -63,14 +70,7 @@
       "icon": "adventure",
       "time": "",
       "usedAt": 1796625573593
-    },
-    {
-      "title": "지난대회 다시 같이 보기",
-      "color": "#9900FF",
-      "icon": "sc2",
-      "time": "",
-      "usedAt": 1796005790606
     }
   ],
-  "updatedAt": "2026-12-14T16:10:12.582Z"
+  "updatedAt": "2026-12-14T16:19:29.473Z"
 }
