@@ -2,6 +2,13 @@
   "version": 1,
   "presets": [
     {
+      "title": "워크 3 맵 컨테스트 결선맵 알아보기",
+      "color": "#4EA5FF",
+      "icon": "war3",
+      "time": "",
+      "usedAt": 1797264393325
+    },
+    {
       "title": "노가리 방송",
       "color": "#FF66B2",
       "icon": "chat",
@@ -44,13 +51,6 @@
       "usedAt": 1795851718905
     },
     {
-      "title": "워크 3 맵 컨테스트 결선맵 알아보기",
-      "color": "#4EA5FF",
-      "icon": "war3",
-      "time": "",
-      "usedAt": 1795667760921
-    },
-    {
       "title": "GTA6",
       "color": "#C6FF3C",
       "icon": "adventure",
@@ -72,5 +72,5 @@
       "usedAt": 1795416710685
     }
   ],
-  "updatedAt": "2026-12-14T16:06:07.180Z"
+  "updatedAt": "2026-12-14T16:06:31.939Z"
 }
