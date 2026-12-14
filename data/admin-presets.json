@@ -2,6 +2,13 @@
   "version": 1,
   "presets": [
     {
+      "title": "공허의 유산 마인드 호크",
+      "color": "#9900FF",
+      "icon": "sc2",
+      "time": "",
+      "usedAt": 1797264506087
+    },
+    {
       "title": "스타 II",
       "color": "#9900FF",
       "icon": "sc2",
@@ -63,14 +70,7 @@
       "icon": "sc2",
       "time": "",
       "usedAt": 1795851718905
-    },
-    {
-      "title": "GTA6",
-      "color": "#C6FF3C",
-      "icon": "adventure",
-      "time": "",
-      "usedAt": 1795512560716
     }
   ],
-  "updatedAt": "2026-12-14T16:08:03.886Z"
+  "updatedAt": "2026-12-14T16:08:24.772Z"
 }
