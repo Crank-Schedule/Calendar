@@ -2,6 +2,13 @@
   "version": 1,
   "presets": [
     {
+      "title": "공허의 유산 마인드 호크",
+      "color": "#9900FF",
+      "icon": "sc2",
+      "time": "",
+      "usedAt": 1797320204444
+    },
+    {
       "title": "홍콩 여행 후기",
       "color": "#FF66B2",
       "icon": "chat",
@@ -28,13 +35,6 @@
       "icon": "adventure",
       "time": "",
       "usedAt": 1797264606519
-    },
-    {
-      "title": "공허의 유산 마인드 호크",
-      "color": "#9900FF",
-      "icon": "sc2",
-      "time": "",
-      "usedAt": 1797264516476
     },
     {
       "title": "스타 II",
@@ -72,5 +72,5 @@
       "usedAt": 1796625596713
     }
   ],
-  "updatedAt": "2026-12-15T07:35:16.258Z"
+  "updatedAt": "2026-12-15T07:36:46.426Z"
 }
