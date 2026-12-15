@@ -2,6 +2,13 @@
   "version": 1,
   "presets": [
     {
+      "title": "WardiTV 대회 같이보기",
+      "color": "#9900FF",
+      "icon": "sc2",
+      "time": "8PM",
+      "usedAt": 1797320498343
+    },
+    {
       "title": "공허의 유산 마인드 호크",
       "color": "#9900FF",
       "icon": "sc2",
@@ -63,14 +70,7 @@
       "icon": "chat",
       "time": "10PM",
       "usedAt": 1797264367562
-    },
-    {
-      "title": "마리오 카트 월드",
-      "color": "#FF0000",
-      "icon": "mk",
-      "time": "",
-      "usedAt": 1796625596713
     }
   ],
-  "updatedAt": "2026-12-15T07:37:06.242Z"
+  "updatedAt": "2026-12-15T07:41:40.384Z"
 }
