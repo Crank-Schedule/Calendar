@@ -2,6 +2,13 @@
   "version": 1,
   "presets": [
     {
+      "title": "홍콩 여행 후기",
+      "color": "#FF66B2",
+      "icon": "chat",
+      "time": "",
+      "usedAt": 1797320114204
+    },
+    {
       "title": "유로트럭",
       "color": "#F4A261",
       "icon": "truck",
@@ -63,14 +70,7 @@
       "icon": "mk",
       "time": "",
       "usedAt": 1796625596713
-    },
-    {
-      "title": "던 오브 워 4",
-      "color": "#00FFFF",
-      "icon": "adventure",
-      "time": "",
-      "usedAt": 1796625573593
     }
   ],
-  "updatedAt": "2026-12-14T16:19:29.473Z"
+  "updatedAt": "2026-12-15T07:35:16.258Z"
 }
