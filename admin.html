@@ -1279,7 +1279,7 @@ function markDirty(value = true, dateObj = activeDate || current){
 }
 
 window.addEventListener('beforeunload', (event)=>{
-  if(!hasUnsavedChanges && !monthSaveQueue?.hasPending('shared-presets') && !(pendingPresetMemoryOnly && readPendingPresets().length) && !(overlay.classList.contains('show') && (isComposerDirty() || isRestReasonDirty()))) return;
+  if(!hasUnsavedChanges && !monthSaveQueue?.hasPending('shared-presets') && !(pendingPresetMemoryOnly && readPendingPresets().length) && !(overlay.classList.contains('show') && (isComposerDirty() || isRestReasonDirty() || hasQuickDraft()))) return;
   event.preventDefault();
   event.returnValue = '';
 });
@@ -1435,6 +1435,7 @@ async function loadMonth(d){
       if(!latest) return;
       window.SCHEDULE_MONTH_CACHE.write(key, latest);
       if(freshLocal || hasUnsavedChanges || cache[key] !== displayed || JSON.stringify(displayed) !== original || original === JSON.stringify(latest)) return;
+      if(activeDate && storageKey(activeDate) === key && overlay.classList.contains('show')) return;
       cache[key] = latest;
       savedMonthBodies.set(key, JSON.stringify(latest));
       if(storageKey(current) === key) render({ preserveScroll: true });
@@ -1442,6 +1443,7 @@ async function loadMonth(d){
     return cache[key];
   }
   const latest = await fetchMonthData();
+  if(cache[key]) return cache[key];
   cache[key] = freshLocal ? dataFromLocal : (latest || dataFromLocal || ((y===2026 && m==='06' && typeof seedJune2026 === 'function') ? seedJune2026() : {}));
   savedMonthBodies.set(key, JSON.stringify(cache[key]));
   if(latest) window.SCHEDULE_MONTH_CACHE.write(key, latest);
@@ -2345,6 +2347,7 @@ async function renderCalendarMonth({ days = null } = {}){
     c.setAttribute('role', 'button');
     c.setAttribute('aria-label', `${cellDate.getMonth()+1}월 ${day}일 일정 보기`);
     c.addEventListener('keydown', (event)=>{
+      if(event.target !== c) return;
       if(event.key === 'Enter' || event.key === ' '){ event.preventDefault(); openModal(cellDate); }
     });
     if (window.innerWidth > 900) {
@@ -2374,7 +2377,8 @@ async function renderCalendarMonth({ days = null } = {}){
         t.style.setProperty('--tag-color', getDisplayColor(en.color));
         const parsed = parseTitle(en);
         const label = document.createElement('span');
-        label.innerHTML = (parsed.iconHtml ? `<span style="color:var(--tag-color)">${parsed.iconHtml}</span> ` : '') + escapeHtml(parsed.displayTitle) + (en.time ? ' · '+escapeHtml(en.time) : '');
+        const reason = getRestReason(en);
+        label.innerHTML = (parsed.iconHtml ? `<span style="color:var(--tag-color)">${parsed.iconHtml}</span> ` : '') + escapeHtml(parsed.displayTitle + (reason ? ' · ' + reason : '')) + (en.time ? ' · '+escapeHtml(en.time) : '');
         t.appendChild(label);
         if(en.link && /^https?:\/\//i.test(String(en.link).trim())){
           const a = document.createElement('a');
@@ -2391,6 +2395,7 @@ async function renderCalendarMonth({ days = null } = {}){
     row.setAttribute('role', 'button');
     row.setAttribute('aria-label', `${cellDate.getMonth()+1}월 ${day}일 일정 보기`);
     row.addEventListener('keydown', (event)=>{
+      if(event.target !== row) return;
       if(event.key === 'Enter' || event.key === ' '){ event.preventDefault(); openModal(cellDate); }
     });
     const previousRow = partial && agenda?.querySelector(`[data-date-day="${day}"]`);
@@ -2686,6 +2691,7 @@ async function renderListMonth({ preserveScroll = false, days = null } = {}){
         if(typeof openModal === 'function') openModal(dt);
     });
     item.addEventListener('keydown', (e)=> {
+        if(e.target !== item) return;
         if(e.key === 'Enter' || e.key === ' '){
             e.preventDefault();
             if(typeof openModal === 'function') openModal(dt);
@@ -3027,7 +3033,9 @@ function commitEditorDay(dateObj, update){
   const day = dateObj.getDate();
   const previous = JSON.parse(JSON.stringify(data[day] || []));
   if(!data[day]) data[day] = [];
+  const previousRest = findEditorRest(data[day]);
   update(data[day]);
+  if(previousRest && data[day].length < previous.length && !data[day].includes(previousRest)) syncRestInput(data[day]);
   if(JSON.stringify(previous) === JSON.stringify(data[day])) return false;
   editorHistory.record(editorDateKey(dateObj), previous);
   markDirty(true, dateObj);
@@ -3037,8 +3045,26 @@ function commitEditorDay(dateObj, update){
   return true;
 }
 
+function findEditorRest(entries){
+  return entries.find(entry=>String(entry.title || '').includes('휴방'));
+}
+function syncRestInput(entries){
+  restReasonBaseline = getRestReason(findEditorRest(entries));
+  document.getElementById('restReasonInput').value = restReasonBaseline;
+}
+function updateRestControls(entries){
+  const rest = findEditorRest(entries);
+  const quick = document.getElementById('quickRest');
+  quick.disabled = !!rest;
+  quick.textContent = rest ? '✓ 휴방' : '휴방';
+  const save = document.getElementById('saveRestReason');
+  save.disabled = !isRestReasonDirty();
+  save.textContent = !rest ? '휴방 등록' : restReasonBaseline && !document.getElementById('restReasonInput').value.trim() ? '사유 삭제' : '사유 저장';
+}
+
 function renderEntries(dateObj){
   const entries = cache[storageKey(dateObj)]?.[dateObj.getDate()] || [];
+  updateRestControls(entries);
   entryList.innerHTML = '';
   document.getElementById('entryCount').textContent = entries.length;
   const historyKey = editorDateKey(dateObj);
@@ -3074,7 +3100,14 @@ function renderEntries(dateObj){
       actions.innerHTML = `<button type="button" class="edit" aria-label="${displayIdx+1}번째 일정 수정">수정</button><button type="button" class="duplicate" aria-label="${displayIdx+1}번째 일정 복제">복제</button><button type="button" class="del" aria-label="${displayIdx+1}번째 일정 삭제">삭제</button><div class="ord"><button type="button" class="up" aria-label="${displayIdx+1}번째 일정 위로" ${canMove(-1) ? '' : 'disabled'}>↑</button><button type="button" class="down" aria-label="${displayIdx+1}번째 일정 아래로" ${canMove(1) ? '' : 'disabled'}>↓</button></div>`;
       row.appendChild(actions);
       actions.querySelector('.edit').addEventListener('click', () => beginEntryEdit(idx));
-      actions.querySelector('.duplicate').addEventListener('click', () => {
+      if(en === findEditorRest(entries)){
+        const edit = actions.querySelector('.duplicate');
+        edit.className = 'edit-reason';
+        edit.textContent = '사유 수정';
+        edit.setAttribute('aria-label','휴방 사유 수정');
+        edit.addEventListener('click', () => document.getElementById('restReasonInput').focus());
+      }
+      actions.querySelector('.duplicate')?.addEventListener('click', () => {
         if(!discardComposerIfNeeded()) return;
         resetEntryEditor();
         commitEditorDay(dateObj, list => {
@@ -3084,6 +3117,7 @@ function renderEntries(dateObj){
         beginEntryEdit(idx + 1);
       });
       actions.querySelector('.del').addEventListener('click', () => {
+        if(en === findEditorRest(entries) && isRestReasonDirty() && !confirm('작성 중인 사유와 휴방을 함께 삭제할까요?')) return;
         if(editingEntryIndex === idx){
           if(!discardComposerIfNeeded()) return;
           resetEntryEditor();
@@ -3112,18 +3146,17 @@ function renderEntries(dateObj){
 async function openModal(dateObj){
   const request = ++modalOpenRequest;
   if(!overlay.classList.contains('show')) lastModalFocus = document.activeElement;
-  activeDate = new Date(dateObj);
   await loadMonth(dateObj);
   if(request !== modalOpenRequest) return;
+  activeDate = new Date(dateObj);
   modalOriginalEntries = JSON.parse(JSON.stringify(cache[storageKey(dateObj)]?.[dateObj.getDate()] || []));
   modalDate.textContent = new Intl.DateTimeFormat('ko-KR', {month:'long', day:'numeric', weekday:'short'}).format(dateObj);
   editArea.style.display = isAdmin ? 'block' : 'none';
   viewOnlyClose.style.display = isAdmin ? 'none' : 'block';
   document.getElementById('doneBtn').hidden = !isAdmin;
   document.getElementById('presetSearch').value = '';
-  const restEntry=(cache[storageKey(dateObj)]?.[dateObj.getDate()] || []).find(entry=>String(entry.title || '').includes('휴방'));
-  document.getElementById('restReasonInput').value=getRestReason(restEntry);
-  restReasonBaseline=getRestReason(restEntry);
+  syncRestInput(modalOriginalEntries);
+  document.getElementById('customQuickTagInput').value = '';
   document.getElementById('editorOptions').open = false;
   resetEntryEditor(); buildPresets(); renderEntries(dateObj);
   overlay.classList.add('show'); overlay.setAttribute('aria-hidden', 'false');
@@ -3133,8 +3166,12 @@ async function openModal(dateObj){
   (window.innerWidth > 700 && isAdmin ? titleInput : document.getElementById('closeModal')).focus({preventScroll:true});
 }
 
+function hasQuickDraft(){
+  return !!document.getElementById('customQuickTagInput')?.value?.trim();
+}
 function closeScheduleModal(force = false){
   if(!force && !discardComposerIfNeeded()) return false;
+  if(!force && hasQuickDraft() && !confirm('빠른 일정에 입력한 내용을 버리고 닫을까요?')) return false;
   if(!force && isRestReasonDirty() && !confirm('입력한 휴방 사유를 저장하지 않고 닫을까요?')) return false;
   ++modalOpenRequest;
   const key = activeDate && storageKey(activeDate);
@@ -3159,8 +3196,23 @@ function submitScheduleEntry(){
     color:composerColor(title), icon:resolveScheduleIcon(title,pickedIcon),
   };
   const idx = editingEntryIndex;
+  const entries = cache[storageKey(activeDate)]?.[activeDate.getDate()] || [];
+  if(title === '휴방' && entries.some((en,i)=>i!==idx && en.title==='휴방')){
+    showEditorError('이미 휴방이 등록되어 있어요. 사유 수정으로 변경해주세요.', titleInput);
+    return false;
+  }
+  const previousWasRest = idx >= 0 && entries[idx] === findEditorRest(entries);
+  if(previousWasRest && !title.includes('휴방')){
+    if(isRestReasonDirty() && !confirm('작성 중인 휴방 사유를 버리고 일반 일정으로 변경할까요?')) return false;
+  }
   commitEditorDay(activeDate, list => {
-    if(idx >= 0 && idx < list.length) list[idx] = {...list[idx], ...entry};
+    if(idx >= 0 && idx < list.length){
+      list[idx] = {...list[idx], ...entry};
+      if(!title.includes('휴방')){
+        delete list[idx].restReason;
+        if(previousWasRest) syncRestInput(list);
+      }
+    }
     else list.push(entry);
   });
   updateRecentPresets(entry.title, entry.color, entry.icon, entry.time);
@@ -3175,6 +3227,7 @@ async function saveAndCloseEditor(){
     if(!submitScheduleEntry()) return;
   }
   if(isRestReasonDirty() && !saveRestReasonValue()) return;
+  if(hasQuickDraft()) document.getElementById('customQuickTagBtn').click();
   const dateObj = new Date(activeDate);
   const request = modalOpenRequest;
   const key = storageKey(dateObj);
@@ -3185,26 +3238,27 @@ async function saveAndCloseEditor(){
       saved = await saveMonth(dateObj);
       if(!saved) break;
     }
-    if(saved && request === modalOpenRequest && !isComposerDirty() && !isRestReasonDirty()) closeScheduleModal(true);
+    if(saved && request === modalOpenRequest && !isComposerDirty() && !isRestReasonDirty() && !hasQuickDraft()) closeScheduleModal(true);
   } finally { btn.textContent = '저장하고 닫기'; btn.disabled = false; }
 }
 
 function changeEditorHistory(direction){
   if(!activeDate || !discardComposerIfNeeded()) return;
+  if(isRestReasonDirty() && !confirm('작성 중인 휴방 사유를 버리고 변경 이력을 적용할까요?')) return;
   const data = cache[storageKey(activeDate)];
   const day = activeDate.getDate();
   const restored = editorHistory[direction](editorDateKey(activeDate), data[day] || []);
   if(restored === null) return;
   data[day] = restored;
-  const restoredRest=restored.find(entry=>String(entry.title || '').includes('휴방'));
-  restReasonBaseline=getRestReason(restoredRest);
-  document.getElementById('restReasonInput').value=restReasonBaseline;
+  syncRestInput(restored);
   resetEntryEditor(); markDirty(true, activeDate); renderEntries(activeDate);
   void refreshScheduleDates(activeDate, [day]); void saveMonth(activeDate, 500);
   showAdminToast(direction === 'undo' ? '마지막 변경을 되돌렸습니다.' : '변경을 다시 적용했습니다.');
 }
 
 async function moveEditorDate(delta){
+  if(overlay.hasAttribute('aria-busy')) return;
+  if(hasQuickDraft() && !confirm('빠른 일정에 입력한 내용을 버리고 날짜를 바꿀까요?')) return;
   if(!discardComposerIfNeeded()) return;
   if(isRestReasonDirty() && !confirm('입력한 휴방 사유를 저장하지 않고 날짜를 바꿀까요?')) return;
   const next = new Date(activeDate.getFullYear(), activeDate.getMonth(), activeDate.getDate() + delta);
@@ -3214,7 +3268,16 @@ async function moveEditorDate(delta){
     sessionStorage.setItem('viewingDate', current.toISOString());
     void render({preserveScroll:true});
   }
-  await openModal(next);
+  overlay.setAttribute('aria-busy','true');
+  const sections = overlay.querySelectorAll('.editor-header,.editor-body,.editor-footer');
+  sections.forEach(section=>section.inert=true);
+  modalDate.textContent = '일정 불러오는 중…';
+  try { await openModal(next); }
+  finally {
+    sections.forEach(section=>section.inert=false);
+    overlay.removeAttribute('aria-busy');
+    if(overlay.classList.contains('show')) (window.innerWidth > 700 && isAdmin ? titleInput : document.getElementById('closeModal')).focus({preventScroll:true});
+  }
 }
 
 document.getElementById('closeModal').addEventListener('click', () => closeScheduleModal());
@@ -3231,7 +3294,7 @@ document.getElementById('modalRetrySave').addEventListener('click', () => docume
 document.getElementById('presetSearch').addEventListener('input', buildPresets);
 for(const input of [titleInput, timeInput, linkInput]) input.addEventListener('input', () => { clearEditorError(); updateEntryPreview(); });
 document.querySelectorAll('.editor-time-shortcuts [data-time]').forEach(button => button.addEventListener('click', () => { timeInput.value = button.dataset.time; updateEntryPreview(); }));
-overlay.addEventListener('click', event => { if(event.target === overlay) closeScheduleModal(); });
+overlay.addEventListener('click', event => { if(event.target === overlay && !overlay.hasAttribute('aria-busy')) closeScheduleModal(); });
 overlay.addEventListener('keydown', event => {
   if(event.isComposing) return;
   if(event.key === 'Escape'){
@@ -3253,6 +3316,10 @@ overlay.addEventListener('keydown', event => {
 });
 
 function addQuickTag(title, color){
+  if(title === '휴방' && findEditorRest(cache[storageKey(activeDate)]?.[activeDate.getDate()] || [])){
+    document.getElementById('restReasonInput').focus();
+    return;
+  }
   commitEditorDay(activeDate, list => list.push({title, time:'', link:'', color, icon:undefined}));
 }
 function saveRestReasonValue(){
@@ -3269,12 +3336,16 @@ function saveRestReasonValue(){
   });
   input.value=reason;
   restReasonBaseline=reason;
+  updateRestControls(cache[storageKey(activeDate)][activeDate.getDate()]);
   showAdminToast(reason ? '휴방 사유를 저장합니다.' : '휴방 사유를 지웠습니다.');
   return true;
 }
 document.getElementById('saveRestReason').addEventListener('click',saveRestReasonValue);
+document.getElementById('restReasonInput').addEventListener('input',()=>{
+  updateRestControls(cache[storageKey(activeDate)]?.[activeDate.getDate()] || []);
+});
 document.getElementById('restReasonInput').addEventListener('keydown',event=>{
-  if(event.key==='Enter' && !event.isComposing){event.preventDefault();document.getElementById('saveRestReason').click();}
+  if(event.key==='Enter' && !event.isComposing && !event.ctrlKey && !event.metaKey){event.preventDefault();document.getElementById('saveRestReason').click();}
 });
 document.getElementById('quickRest').addEventListener('click', () => addQuickTag('휴방', '#FF0000'));
 document.getElementById('quickReturn').addEventListener('click', () => addQuickTag('올리비아 귀국', '#00BFFF'));

@@ -47,6 +47,7 @@ function harness(view) {
     window:{innerWidth:1280,scrollY:100,scrollTo() {}, SCHEDULE_REPLAY_UI:{updateCalendar(){},updateList(){}}},
     mergePersonalAndOnsydeEntries:(_, entries) => ({entries}),
     isSameYMD:(a,b) => a.toDateString() === b.toDateString(),
+    getRestReason:en=>en.restReason || '',
     getDisplayColor:color=>color, parseTitle:en=>({displayTitle:en.title,iconHtml:''}),
     buildTagEl:en=>{const el=new Element();el.textContent=en.title;return el;},
     escapeHtml:text=>text, withIcon:en=>en.title, safeUrl:()=>'', labelOnsydeBroadcast(){}, isMemorialEntry:()=>false,

@@ -1705,6 +1705,7 @@ async function renderCalendarMonth(){
     c.setAttribute('role', 'button');
     c.setAttribute('aria-label', `${cellDate.getMonth()+1}월 ${day}일 일정 보기`);
     c.addEventListener('keydown', (event)=>{
+      if(event.target !== c) return;
       if(event.key === 'Enter' || event.key === ' '){ event.preventDefault(); openModal(cellDate); }
     });
     if(grid) grid.appendChild(c);
@@ -1728,9 +1729,10 @@ async function renderCalendarMonth(){
         t.style.setProperty('--tag-color', getDisplayColor(en.color));
         const parsed = parseTitle(en);
         const label = document.createElement('span');
-        label.innerHTML = (parsed.iconHtml ? `<span style="color:var(--tag-color)">${parsed.iconHtml}</span> ` : '') + escapeHtml(parsed.displayTitle) + (en.time ? ' · '+escapeHtml(en.time) : '');
+        const reason = getRestReason(en);
+        label.innerHTML = (parsed.iconHtml ? `<span style="color:var(--tag-color)">${parsed.iconHtml}</span> ` : '') + escapeHtml(parsed.displayTitle + (reason ? ' · ' + reason : '')) + (en.time ? ' · '+escapeHtml(en.time) : '');
         t.appendChild(label);
-        if(en.link){
+        if(en.link && safeUrl(en.link)){
           const a = document.createElement('a');
           a.href=en.link; a.target='_blank'; a.rel='noopener'; a.textContent='🔗';
           a.addEventListener('click', e=>e.stopPropagation());
@@ -1746,6 +1748,7 @@ async function renderCalendarMonth(){
     row.setAttribute('role', 'button');
     row.setAttribute('aria-label', `${cellDate.getMonth()+1}월 ${day}일 일정 보기`);
     row.addEventListener('keydown', (event)=>{
+      if(event.target !== row) return;
       if(event.key === 'Enter' || event.key === ' '){ event.preventDefault(); openModal(cellDate); }
     });
     if(agenda) agenda.appendChild(row);
@@ -1864,6 +1867,7 @@ async function renderListMonth({ preserveScroll = false } = {}){
         if(typeof openModal === 'function') openModal(dt);
     });
     item.addEventListener('keydown', (e)=> {
+        if(e.target !== item) return;
         if(e.key === 'Enter' || e.key === ' '){
             e.preventDefault();
             if(typeof openModal === 'function') openModal(dt);

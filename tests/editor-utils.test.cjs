@@ -51,6 +51,9 @@ test('composer edit retains entry metadata, normalizes time and uses autosave', 
     updateRecentPresets(){},resetEntryEditor(){},renderEntries(){},
     showEditorError:message=>{state.validationError=message;},
   });
+  state.cache={month:{12:state.list}};
+  state.storageKey=()=>'month';
+  vm.runInContext(html.slice(html.indexOf('function findEditorRest('),html.indexOf('function syncRestInput(')),state);
   const start=html.indexOf('function submitScheduleEntry(');
   const end=html.indexOf('async function saveAndCloseEditor(',start);
   vm.runInContext(html.slice(start,end),state);
@@ -59,6 +62,13 @@ test('composer edit retains entry metadata, normalizes time and uses autosave', 
   assert.equal(state.list[0].time,'9PM');
   assert.equal(state.list[0].icon,'hearthstone');
   assert.equal(state.saved,true);
+  state.list.push({title:'휴방'});
+  state.titleInput.value='휴방';
+  state.saved=false;
+  assert.equal(state.submitScheduleEntry(),false);
+  assert.equal(state.saved,false);
+  assert.match(state.validationError,/이미 휴방/);
+  state.titleInput.value='Updated';
   state.saved=false; state.linkInput.value='javascript:alert(1)';
   assert.equal(state.submitScheduleEntry(),false);
   assert.equal(state.saved,false);
