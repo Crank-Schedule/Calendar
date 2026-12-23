@@ -2,6 +2,13 @@
   "version": 1,
   "presets": [
     {
+      "title": "전장",
+      "color": "#00FFFF",
+      "icon": "hearthstone",
+      "time": "",
+      "usedAt": 1797998329351
+    },
+    {
       "title": "하스스톤",
       "color": "#00FFFF",
       "icon": "hearthstone",
@@ -63,14 +70,7 @@
       "icon": "adventure",
       "time": "",
       "usedAt": 1797264606519
-    },
-    {
-      "title": "워크 3 맵 컨테스트 결선맵 알아보기",
-      "color": "#4EA5FF",
-      "icon": "war3",
-      "time": "",
-      "usedAt": 1797264411835
     }
   ],
-  "updatedAt": "2026-12-23T03:58:41.134Z"
+  "updatedAt": "2026-12-23T03:58:49.262Z"
 }
