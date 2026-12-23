@@ -2,6 +2,13 @@
   "version": 1,
   "presets": [
     {
+      "title": "유로트럭",
+      "color": "#F4A261",
+      "icon": "truck",
+      "time": "",
+      "usedAt": 1798004520639
+    },
+    {
       "title": "디필레이드",
       "color": "#00FFFF",
       "icon": "adventure",
@@ -63,14 +70,7 @@
       "icon": "sc2",
       "time": "",
       "usedAt": 1797320223854
-    },
-    {
-      "title": "스타 II",
-      "color": "#9900FF",
-      "icon": "sc2",
-      "time": "공허의 유산 마인드 호크",
-      "usedAt": 1797320213568
     }
   ],
-  "updatedAt": "2026-12-23T05:41:55.905Z"
+  "updatedAt": "2026-12-23T05:42:00.010Z"
 }
