@@ -2,6 +2,13 @@
   "version": 1,
   "presets": [
     {
+      "title": "하스스톤",
+      "color": "#00FFFF",
+      "icon": "hearthstone",
+      "time": "",
+      "usedAt": 1797998321489
+    },
+    {
       "title": "지난 대회 다시보기",
       "color": "#9900FF",
       "icon": "sc2",
@@ -63,14 +70,7 @@
       "icon": "war3",
       "time": "",
       "usedAt": 1797264411835
-    },
-    {
-      "title": "AI 대전 보기",
-      "color": "#9900FF",
-      "icon": "sc2",
-      "time": "",
-      "usedAt": 1797264405476
     }
   ],
-  "updatedAt": "2026-12-23T03:58:38.570Z"
+  "updatedAt": "2026-12-23T03:58:41.134Z"
 }
