@@ -2,6 +2,13 @@
   "version": 1,
   "presets": [
     {
+      "title": "월드",
+      "color": "#FF0000",
+      "icon": "mk",
+      "time": "",
+      "usedAt": 1797998343854
+    },
+    {
       "title": "마카",
       "color": "#FF0000",
       "icon": "mk",
@@ -63,14 +70,7 @@
       "icon": "truck",
       "time": "",
       "usedAt": 1797265171410
-    },
-    {
-      "title": "홍콩 여행 9일 -15일",
-      "color": "#00FFFF",
-      "icon": "adventure",
-      "time": "",
-      "usedAt": 1797264613663
     }
   ],
-  "updatedAt": "2026-12-23T03:58:56.207Z"
+  "updatedAt": "2026-12-23T03:59:03.496Z"
 }
