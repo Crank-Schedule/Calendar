@@ -2,6 +2,13 @@
   "version": 1,
   "presets": [
     {
+      "title": "마카",
+      "color": "#FF0000",
+      "icon": "mk",
+      "time": "",
+      "usedAt": 1797998336613
+    },
+    {
       "title": "전장",
       "color": "#00FFFF",
       "icon": "hearthstone",
@@ -63,14 +70,7 @@
       "icon": "adventure",
       "time": "",
       "usedAt": 1797264613663
-    },
-    {
-      "title": "홍콩 9일 -15일",
-      "color": "#00FFFF",
-      "icon": "adventure",
-      "time": "",
-      "usedAt": 1797264606519
     }
   ],
-  "updatedAt": "2026-12-23T03:58:49.262Z"
+  "updatedAt": "2026-12-23T03:58:56.207Z"
 }
