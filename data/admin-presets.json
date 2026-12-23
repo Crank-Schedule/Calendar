@@ -2,6 +2,13 @@
   "version": 1,
   "presets": [
     {
+      "title": "엠버 앤 블레이드",
+      "color": "#00FFFF",
+      "icon": "adventure",
+      "time": "",
+      "usedAt": 1798003553231
+    },
+    {
       "title": "WardiTV 대회 같이보기",
       "color": "#9900FF",
       "icon": "sc2",
@@ -63,14 +70,7 @@
       "icon": "chat",
       "time": "",
       "usedAt": 1797320114204
-    },
-    {
-      "title": "유로트럭",
-      "color": "#F4A261",
-      "icon": "truck",
-      "time": "",
-      "usedAt": 1797265171410
     }
   ],
-  "updatedAt": "2026-12-23T03:59:16.378Z"
+  "updatedAt": "2026-12-23T05:25:52.962Z"
 }
