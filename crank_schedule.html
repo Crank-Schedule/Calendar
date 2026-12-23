@@ -1101,6 +1101,8 @@ body::after { content:''; position:fixed; inset:0; pointer-events:none; backgrou
 <script src="onsyde/schedule-matcher.js?v=20260923-3"></script>
 <script src="schedule_month_cache.js?v=20260924-1"></script>
 <script src="schedule_core.js?v=20261122-2"></script>
+<link rel="stylesheet" href="periods.css?v=1">
+<script src="periods.js?v=1"></script>
 <script src="schedule_replay_ui.js?v=20260925-2"></script>
 <script>
 
@@ -1564,7 +1566,9 @@ window.addEventListener('online', ()=>{
 });
 
 async function renderCalendarMonth(){
-  const data = await loadMonth(current);
+  const viewDate=new Date(current);
+  const data = await loadMonth(viewDate);
+  if(storageKey(current)!==storageKey(viewDate)) return;
 
   const videoDateMap = resolvedReplayDateMap || {};
   const replayCallbacks = [];
@@ -1753,6 +1757,7 @@ async function renderCalendarMonth(){
     });
     if(agenda) agenda.appendChild(row);
   }
+  window.Periods?.ready.then(()=>{if(storageKey(current)===storageKey(viewDate)) window.Periods.paint(grid,viewDate);});
   replayRefreshCallbacks = replayCallbacks;
 }
 
@@ -1820,6 +1825,7 @@ async function render({ preserveScroll = false } = {}){
 }
 
 async function renderListMonth({ preserveScroll = false } = {}){
+  await window.Periods?.ready;
   const previousScrollY = preserveScroll ? window.scrollY : 0;
   updateEmptyFilterButton();
   const today = new Date();
@@ -1852,7 +1858,7 @@ async function renderListMonth({ preserveScroll = false } = {}){
     const todayZero = new Date(today.getFullYear(), today.getMonth(), today.getDate());
     const isPast = dtZero < todayZero;
     const isToday = dtZero.getTime() === todayZero.getTime();
-    if(hideEmptyDays && entries.length === 0 && !isToday) continue;
+    if(hideEmptyDays && entries.length === 0 && !isToday && !window.Periods?.at(dt)) continue;
     
     const daysDiff = Math.floor((todayZero - dtZero) / (1000 * 60 * 60 * 24));
 
@@ -1879,6 +1885,7 @@ async function renderListMonth({ preserveScroll = false } = {}){
     dateCol.innerHTML = `<div class="m-d">${dt.getMonth()+1}/${dt.getDate()}</div><div class="dow">${dowNames[dt.getDay()]}</div>`;
     if(isToday) dateCol.innerHTML += `<div class="today-mark">TODAY</div>`;
     item.appendChild(dateCol);
+    window.Periods?.note(dateCol,dt);
 
     const contentCol = document.createElement('div');
     contentCol.className = 'timeline-content';
@@ -1961,6 +1968,7 @@ function renderEntries(dateObj){
   const data = cache[storageKey(dateObj)];
   const entries = getMergedEntries(dateObj, data[dateObj.getDate()] || []);
   entryList.innerHTML='';
+  window.Periods.note(entryList,dateObj,true);
   if(entries.length===0){
     const p = document.createElement('div');
     p.className='empty-note'; p.textContent='아직 등록된 방송이 없어요';

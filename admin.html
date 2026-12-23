@@ -1145,6 +1145,7 @@ body::after { content:''; position:fixed; inset:0; pointer-events:none; backgrou
     <div class="editor-body">
       <section class="editor-day-list" aria-label="등록된 일정">
         <div class="editor-section-heading"><h3>이날의 일정 <span id="entryCount">0</span></h3><button type="button" id="newEntryBtn">＋ 새 일정</button></div>
+        <button id="periodBtn" type="button">＋ 기간 일정</button>
         <div class="entry-list" id="entryList"></div>
         <div class="editor-history"><button type="button" id="undoEntryBtn" disabled>↶ 되돌리기</button><button type="button" id="redoEntryBtn" disabled>↷ 다시 실행</button></div>
         <div class="editor-quick-label">빠른 일정 추가</div>
@@ -1183,7 +1184,19 @@ body::after { content:''; position:fixed; inset:0; pointer-events:none; backgrou
 <script src="onsyde/onsyde-store.js?v=20260816-5"></script>
 <script src="onsyde/schedule-matcher.js?v=20260923-3"></script>
 <script src="schedule_month_cache.js?v=20260924-1"></script>
+<dialog id="periodDialog">
+  <form><fieldset>
+    <h3>기간 일정</h3>
+    <p>날짜에 띠로 표시돼요. 방송·휴방 일정은 그대로 유지됩니다.</p>
+    <label>제목<input name="titleField" required maxlength="24" placeholder="예: 삿포로"></label>
+    <label>시작일<input type="date" name="start" required min="2000-01-01" max="9999-12-31"></label>
+    <label>종료일 (포함)<input type="date" name="end" required min="2000-01-01" max="9999-12-31"></label>
+    <div><button type="button" id="periodDelete">삭제</button><button type="button" id="periodCancel">취소</button><button type="submit">기간 저장</button></div>
+  </fieldset><output role="status"></output></form>
+</dialog>
 <script src="schedule_core.js?v=20261122-2"></script>
+<link rel="stylesheet" href="periods.css?v=1">
+<script src="periods.js?v=1"></script>
 <script src="schedule_replay_ui.js?v=20260925-2"></script>
 <script src="schedule_presets.js?v=20261012-5"></script>
 <script src="schedule_save_queue.js?v=20261012-2"></script>
@@ -2416,6 +2429,7 @@ async function renderCalendarMonth({ days = null } = {}){
 
   // 그리드 드래그 앤 드롭 초기화
   initGridDragDrop();
+  window.Periods?.ready.then(()=>{if(grid.dataset.monthKey===storageKey(viewDate)) window.Periods.paint(grid,viewDate);});
   replayRefreshCallbacks = [...calendarReplayCallbacks.values()];
 }
 
@@ -2633,6 +2647,7 @@ async function render({ preserveScroll = false } = {}){
 }
 
 async function renderListMonth({ preserveScroll = false, days = null } = {}){
+  await window.Periods?.ready;
   const previousScrollY = preserveScroll ? window.scrollY : 0;
   updateEmptyFilterButton();
   const today = new Date();
@@ -2671,7 +2686,7 @@ async function renderListMonth({ preserveScroll = false, days = null } = {}){
     const todayZero = new Date(today.getFullYear(), today.getMonth(), today.getDate());
     const isPast = dtZero < todayZero;
     const isToday = dtZero.getTime() === todayZero.getTime();
-    if(hideEmptyDays && entries.length === 0 && !isToday){
+    if(hideEmptyDays && entries.length === 0 && !isToday && !window.Periods?.at(dt)){
       if(partial) listTimeline.querySelector(`#item-day-${day}`)?.remove();
       listReplayCallbacks.delete(day);
       continue;
@@ -2703,6 +2718,7 @@ async function renderListMonth({ preserveScroll = false, days = null } = {}){
     dateCol.innerHTML = `<div class="m-d">${dt.getMonth()+1}/${dt.getDate()}</div><div class="dow">${dowNames[dt.getDay()]}</div>`;
     if(isToday) dateCol.innerHTML += `<div class="today-mark">TODAY</div>`;
     item.appendChild(dateCol);
+    window.Periods?.note(dateCol,dt);
 
     const contentCol = document.createElement('div');
     contentCol.className = 'timeline-content';
@@ -3149,6 +3165,7 @@ async function openModal(dateObj){
   await loadMonth(dateObj);
   if(request !== modalOpenRequest) return;
   activeDate = new Date(dateObj);
+  window.Periods.ready.then(()=>window.Periods.refresh(activeDate));
   modalOriginalEntries = JSON.parse(JSON.stringify(cache[storageKey(dateObj)]?.[dateObj.getDate()] || []));
   modalDate.textContent = new Intl.DateTimeFormat('ko-KR', {month:'long', day:'numeric', weekday:'short'}).format(dateObj);
   editArea.style.display = isAdmin ? 'block' : 'none';

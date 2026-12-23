@@ -1,0 +1,42 @@
+#scheduleGridSection #grid .cell.period-day {
+  overflow:visible!important; opacity:1!important; position:relative;
+  --band:#304768; --ink:#dfedff;
+}
+:root[data-theme=light] #scheduleGridSection #grid .cell.period-day{--band:#d5eaff;--ink:#174d77}
+#scheduleGridSection #grid .period-day>.cell-date-header{
+  position:relative; isolation:isolate; overflow:visible!important;
+  display:flex!important; align-items:center!important;gap:3px!important;
+  background:transparent!important; min-height:20px;
+}
+#grid .period-day>.cell-date-header:before{
+  content:""; position:absolute; pointer-events:none;z-index:-1;
+  background:var(--band); inset:var(--top) var(--right) -3px var(--left);
+  border-radius:var(--lr,0px) var(--rr,0px) 0 0;
+}
+#grid .period-left{--lr:12px}
+#grid .period-right{--rr:12px}
+#scheduleGridSection #grid .period-day:not(.today) .date-num{color:var(--ink)!important}
+.period-label,.period-note,#periodDialog,#periodBtn{font-family:'학교안심 알림장','Paperozi','Malgun Gothic',sans-serif}
+.period-label{color:var(--ink);font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;margin-left:auto}
+.period-note{font-size:11px;color:var(--text-main);background:#64a7ee35;padding:4px;border-radius:5px;overflow-wrap:anywhere}
+#overlay #periodBtn{margin:8px 0;max-width:100%;color:var(--text-main);background:#64a7ee26;border:1px solid #76ade680;border-radius:9px;overflow-wrap:anywhere}
+#periodDialog{background:#252332;color:#f6f3ff;border:1px solid #57516a;border-radius:18px;width:min(390px,92vw);padding:22px}
+#periodDialog::backdrop{background:#080710aa}
+#periodDialog fieldset{border:0;margin:0;padding:0;min-width:0}
+#periodDialog h3{margin:0}#periodDialog p,#periodDialog label,#periodDialog output{font-size:13px;line-height:1.6}
+#periodDialog input,#periodDialog button{box-sizing:border-box;color:inherit;font:inherit;background:#323044;border:1px solid #625e79;border-radius:8px;padding:9px;min-height:42px;color-scheme:dark}
+#periodDialog input{display:block;width:100%;margin:4px 0 12px}
+#periodDialog fieldset>div{display:flex;gap:8px;justify-content:end}
+#periodDialog button{cursor:pointer;font-size:14px}
+#periodDialog button[type=submit]{background:#bddfff;color:#14213c;font-weight:700}
+#periodDialog #periodDelete{margin-right:auto;color:#ffa4ba}
+#periodDialog output{color:#ffc1cd}
+@media(max-width:750px){.period-label{font-size:9px}}
+@media(max-width:600px){
+  #scheduleGridSection #grid .period-day .cell-header-actions:not(:has(a,.special-badge,button)){display:none!important}
+  #scheduleGridSection #grid .period-day .cell-date-header{gap:1px!important}
+  .period-label{font-size:8px;letter-spacing:-.5px}
+  .period-label.continues{font-size:0}
+  .period-label.continues:after{content:'›';font-size:12px}
+  .period-label.resume{font-size:8px}
+}
