@@ -2,6 +2,13 @@
   "version": 1,
   "presets": [
     {
+      "title": "디필레이드",
+      "color": "#00FFFF",
+      "icon": "adventure",
+      "time": "",
+      "usedAt": 1798004516515
+    },
+    {
       "title": "엠버 앤 블레이드",
       "color": "#00FFFF",
       "icon": "adventure",
@@ -63,14 +70,7 @@
       "icon": "sc2",
       "time": "공허의 유산 마인드 호크",
       "usedAt": 1797320213568
-    },
-    {
-      "title": "홍콩 여행 후기",
-      "color": "#FF66B2",
-      "icon": "chat",
-      "time": "",
-      "usedAt": 1797320114204
     }
   ],
-  "updatedAt": "2026-12-23T05:25:52.962Z"
+  "updatedAt": "2026-12-23T05:41:55.905Z"
 }
