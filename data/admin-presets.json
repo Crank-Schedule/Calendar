@@ -2,6 +2,20 @@
   "version": 1,
   "presets": [
     {
+      "title": "롤",
+      "color": "#33FF00",
+      "icon": "lol",
+      "time": "",
+      "usedAt": 1798300772627
+    },
+    {
+      "title": "레이맨 레전드 리톨드",
+      "color": "#00FFFF",
+      "icon": "adventure",
+      "time": "",
+      "usedAt": 1798300771315
+    },
+    {
       "title": "유로트럭",
       "color": "#F4A261",
       "icon": "truck",
@@ -56,21 +70,7 @@
       "icon": "hearthstone",
       "time": "",
       "usedAt": 1797998321489
-    },
-    {
-      "title": "지난 대회 다시보기",
-      "color": "#9900FF",
-      "icon": "sc2",
-      "time": "",
-      "usedAt": 1797998318732
-    },
-    {
-      "title": "공허의 유산 마인드 호크",
-      "color": "#9900FF",
-      "icon": "sc2",
-      "time": "",
-      "usedAt": 1797320223854
     }
   ],
-  "updatedAt": "2026-12-23T05:42:00.010Z"
+  "updatedAt": "2026-12-26T15:59:33.706Z"
 }
