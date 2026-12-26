@@ -2,6 +2,13 @@
   "version": 1,
   "presets": [
     {
+      "title": "디필레이드",
+      "color": "#00FFFF",
+      "icon": "adventure",
+      "time": "",
+      "usedAt": 1798300833728
+    },
+    {
       "title": "지난 대회 같이 보기",
       "color": "#9900FF",
       "icon": "sc2",
@@ -28,13 +35,6 @@
       "icon": "truck",
       "time": "",
       "usedAt": 1798004520639
-    },
-    {
-      "title": "디필레이드",
-      "color": "#00FFFF",
-      "icon": "adventure",
-      "time": "",
-      "usedAt": 1798004516515
     },
     {
       "title": "엠버 앤 블레이드",
@@ -72,5 +72,5 @@
       "usedAt": 1797998329351
     }
   ],
-  "updatedAt": "2026-12-26T16:00:18.006Z"
+  "updatedAt": "2026-12-26T16:00:35.450Z"
 }
