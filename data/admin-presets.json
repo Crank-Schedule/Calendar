@@ -2,6 +2,13 @@
   "version": 1,
   "presets": [
     {
+      "title": "롤",
+      "color": "#33FF00",
+      "icon": "lol",
+      "time": "",
+      "usedAt": 1798300837234
+    },
+    {
       "title": "디필레이드",
       "color": "#00FFFF",
       "icon": "adventure",
@@ -21,13 +28,6 @@
       "icon": "adventure",
       "time": "",
       "usedAt": 1798300797334
-    },
-    {
-      "title": "롤",
-      "color": "#33FF00",
-      "icon": "lol",
-      "time": "",
-      "usedAt": 1798300772627
     },
     {
       "title": "유로트럭",
@@ -72,5 +72,5 @@
       "usedAt": 1797998329351
     }
   ],
-  "updatedAt": "2026-12-26T16:00:35.450Z"
+  "updatedAt": "2026-12-26T16:00:39.008Z"
 }
