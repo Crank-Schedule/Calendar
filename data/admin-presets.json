@@ -2,6 +2,13 @@
   "version": 1,
   "presets": [
     {
+      "title": "지난 대회 같이 보기",
+      "color": "#9900FF",
+      "icon": "sc2",
+      "time": "9PM",
+      "usedAt": 1798300815998
+    },
+    {
       "title": "레이맨 레전드 리톨드",
       "color": "#00FFFF",
       "icon": "adventure",
@@ -63,14 +70,7 @@
       "icon": "hearthstone",
       "time": "",
       "usedAt": 1797998329351
-    },
-    {
-      "title": "하스스톤",
-      "color": "#00FFFF",
-      "icon": "hearthstone",
-      "time": "",
-      "usedAt": 1797998321489
     }
   ],
-  "updatedAt": "2026-12-26T15:59:58.960Z"
+  "updatedAt": "2026-12-26T16:00:18.006Z"
 }
