@@ -2,6 +2,13 @@
   "version": 1,
   "presets": [
     {
+      "title": "온사이드 랭킹전",
+      "color": "#9900FF",
+      "icon": "sc2",
+      "time": "",
+      "usedAt": 1798713570658
+    },
+    {
       "title": "롤",
       "color": "#33FF00",
       "icon": "lol",
@@ -63,14 +70,7 @@
       "icon": "mk",
       "time": "",
       "usedAt": 1797998336613
-    },
-    {
-      "title": "전장",
-      "color": "#00FFFF",
-      "icon": "hearthstone",
-      "time": "",
-      "usedAt": 1797998329351
     }
   ],
-  "updatedAt": "2026-12-26T16:00:39.008Z"
+  "updatedAt": "2026-12-31T10:39:26.639Z"
 }
