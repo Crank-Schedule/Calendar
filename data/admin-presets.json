@@ -2,6 +2,20 @@
   "version": 1,
   "presets": [
     {
+      "title": "유로트럭",
+      "color": "#F4A261",
+      "icon": "truck",
+      "time": "",
+      "usedAt": 1798778084559
+    },
+    {
+      "title": "로그라이크",
+      "color": "#00BFFF",
+      "icon": "sc1",
+      "time": "",
+      "usedAt": 1798778083328
+    },
+    {
       "title": "지난 대회 같이 보기",
       "color": "#9900FF",
       "icon": "sc2",
@@ -14,13 +28,6 @@
       "icon": "mk",
       "time": "",
       "usedAt": 1798778006128
-    },
-    {
-      "title": "로그라이크",
-      "color": "#00BFFF",
-      "icon": "sc1",
-      "time": "",
-      "usedAt": 1798778004526
     },
     {
       "title": "온사이드 랭킹전",
@@ -51,13 +58,6 @@
       "usedAt": 1798300797334
     },
     {
-      "title": "유로트럭",
-      "color": "#F4A261",
-      "icon": "truck",
-      "time": "",
-      "usedAt": 1798004520639
-    },
-    {
       "title": "엠버 앤 블레이드",
       "color": "#00FFFF",
       "icon": "adventure",
@@ -72,5 +72,5 @@
       "usedAt": 1797998356824
     }
   ],
-  "updatedAt": "2027-01-01T04:34:31.745Z"
+  "updatedAt": "2027-01-01T04:34:45.563Z"
 }
