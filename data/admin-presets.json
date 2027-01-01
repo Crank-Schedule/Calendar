@@ -2,6 +2,20 @@
   "version": 1,
   "presets": [
     {
+      "title": "마카",
+      "color": "#FF0000",
+      "icon": "mk",
+      "time": "",
+      "usedAt": 1798778006128
+    },
+    {
+      "title": "로그라이크",
+      "color": "#00BFFF",
+      "icon": "sc1",
+      "time": "",
+      "usedAt": 1798778004526
+    },
+    {
       "title": "온사이드 랭킹전",
       "color": "#9900FF",
       "icon": "sc2",
@@ -56,21 +70,7 @@
       "icon": "sc2",
       "time": "9PM",
       "usedAt": 1797998356824
-    },
-    {
-      "title": "월드",
-      "color": "#FF0000",
-      "icon": "mk",
-      "time": "",
-      "usedAt": 1797998343854
-    },
-    {
-      "title": "마카",
-      "color": "#FF0000",
-      "icon": "mk",
-      "time": "",
-      "usedAt": 1797998336613
     }
   ],
-  "updatedAt": "2026-12-31T10:39:40.412Z"
+  "updatedAt": "2027-01-01T04:33:28.836Z"
 }
