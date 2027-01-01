@@ -2,6 +2,13 @@
   "version": 1,
   "presets": [
     {
+      "title": "지난 대회 같이 보기",
+      "color": "#9900FF",
+      "icon": "sc2",
+      "time": "",
+      "usedAt": 1798778069571
+    },
+    {
       "title": "마카",
       "color": "#FF0000",
       "icon": "mk",
@@ -37,13 +44,6 @@
       "usedAt": 1798300833728
     },
     {
-      "title": "지난 대회 같이 보기",
-      "color": "#9900FF",
-      "icon": "sc2",
-      "time": "9PM",
-      "usedAt": 1798300815998
-    },
-    {
       "title": "레이맨 레전드 리톨드",
       "color": "#00FFFF",
       "icon": "adventure",
@@ -72,5 +72,5 @@
       "usedAt": 1797998356824
     }
   ],
-  "updatedAt": "2027-01-01T04:33:28.836Z"
+  "updatedAt": "2027-01-01T04:34:31.745Z"
 }
